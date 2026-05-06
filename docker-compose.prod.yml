@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-timemanager}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB:-timemanager}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - app
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      target: prod
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-timemanager}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-2h}
+      COOKIE_SECURE: "true"
+      LOG_DIR: /var/log/app
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - backend_logs:/var/log/app
+    networks:
+      - app
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+    volumes:
+      - frontend_logs:/var/log/nginx
+    networks:
+      - app
+    restart: unless-stopped
+
+  reverse-proxy:
+    build:
+      context: ./reverse-proxy
+    ports:
+      - "${APP_PORT:-8081}:80"
+    depends_on:
+      - frontend
+      - backend
+    volumes:
+      - reverse_proxy_logs:/var/log/nginx
+    networks:
+      - app
+    restart: unless-stopped
+
+networks:
+  app:
+
+volumes:
+  db_data:
+  backend_logs:
+  frontend_logs:
+  reverse_proxy_logs:
