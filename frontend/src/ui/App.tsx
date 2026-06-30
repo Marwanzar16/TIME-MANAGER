@@ -17,9 +17,8 @@ const ui = {
   page: {
     minHeight: "100vh",
     padding: "28px 16px",
-    background:
-      "radial-gradient(900px 500px at 20% 10%, rgba(99,102,241,0.20), transparent 55%), radial-gradient(900px 500px at 90% 20%, rgba(16,185,129,0.18), transparent 55%), #0b1020",
-    color: "#e5e7eb",
+    background: "#f3f4f6",
+    color: "#111827",
     fontFamily:
       'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"'
   } satisfies React.CSSProperties,
@@ -36,8 +35,8 @@ const ui = {
     width: 40,
     height: 40,
     borderRadius: 12,
-    background: "linear-gradient(135deg, rgba(99,102,241,1), rgba(16,185,129,1))",
-    boxShadow: "0 12px 30px rgba(0,0,0,0.25)"
+    background: "#2563eb",
+    boxShadow: "0 8px 18px rgba(37,99,235,0.18)"
   } satisfies React.CSSProperties,
   title: { fontSize: 18, fontWeight: 750, letterSpacing: "-0.02em" } satisfies React.CSSProperties,
   subtitle: { fontSize: 13, opacity: 0.75, marginTop: 2 } satisfies React.CSSProperties,
@@ -47,12 +46,11 @@ const ui = {
     gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))"
   } satisfies React.CSSProperties,
   card: {
-    background: "rgba(255,255,255,0.06)",
-    border: "1px solid rgba(255,255,255,0.10)",
+    background: "#ffffff",
+    border: "1px solid #e5e7eb",
     borderRadius: 16,
     padding: 18,
-    boxShadow: "0 20px 60px rgba(0,0,0,0.35)",
-    backdropFilter: "blur(10px)"
+    boxShadow: "0 10px 30px rgba(15,23,42,0.06)"
   } satisfies React.CSSProperties,
   badge: {
     display: "inline-flex",
@@ -60,53 +58,53 @@ const ui = {
     padding: "6px 10px",
     borderRadius: 999,
     fontSize: 12,
-    background: "rgba(99,102,241,0.20)",
-    border: "1px solid rgba(99,102,241,0.35)",
-    color: "#c7d2fe"
+    background: "#eff6ff",
+    border: "1px solid #bfdbfe",
+    color: "#1d4ed8"
   } satisfies React.CSSProperties,
   label: { fontSize: 12, opacity: 0.8, marginBottom: 6 } satisfies React.CSSProperties,
   input: {
     padding: "10px 12px",
     borderRadius: 12,
-    border: "1px solid rgba(255,255,255,0.14)",
-    background: "rgba(255,255,255,0.06)",
-    color: "#e5e7eb",
+    border: "1px solid #d1d5db",
+    background: "#ffffff",
+    color: "#111827",
     outline: "none",
     width: "100%"
   } satisfies React.CSSProperties,
   button: {
     borderRadius: 12,
-    border: "1px solid rgba(255,255,255,0.14)",
-    background: "rgba(255,255,255,0.08)",
-    color: "#e5e7eb",
+    border: "1px solid #d1d5db",
+    background: "#ffffff",
+    color: "#111827",
     padding: "10px 12px",
     cursor: "pointer"
   } satisfies React.CSSProperties,
   ghostButton: {
     borderRadius: 12,
-    border: "1px solid rgba(255,255,255,0.14)",
-    background: "transparent",
-    color: "#e5e7eb",
+    border: "1px solid #d1d5db",
+    background: "#ffffff",
+    color: "#111827",
     padding: "10px 12px",
     cursor: "pointer"
   } satisfies React.CSSProperties,
   primaryButton: {
     borderRadius: 12,
-    border: "1px solid rgba(99,102,241,0.45)",
-    background: "linear-gradient(135deg, rgba(99,102,241,0.95), rgba(99,102,241,0.55))",
-    color: "#0b1020",
+    border: "1px solid #2563eb",
+    background: "#2563eb",
+    color: "#ffffff",
     padding: "10px 12px",
     cursor: "pointer",
     fontWeight: 750
   } satisfies React.CSSProperties,
-  tabs: { display: "flex", gap: 8, background: "rgba(255,255,255,0.06)", padding: 6, borderRadius: 14 } satisfies React.CSSProperties,
+  tabs: { display: "flex", gap: 8, background: "#f3f4f6", padding: 6, borderRadius: 14 } satisfies React.CSSProperties,
   tab: (active: boolean) =>
     ({
       flex: 1,
       borderRadius: 10,
-      border: "1px solid rgba(255,255,255,0.10)",
-      background: active ? "rgba(255,255,255,0.12)" : "transparent",
-      color: "#e5e7eb",
+      border: "1px solid #d1d5db",
+      background: active ? "#ffffff" : "transparent",
+      color: "#111827",
       padding: "10px 12px",
       cursor: "pointer",
       fontWeight: 650
@@ -116,9 +114,9 @@ const ui = {
       marginTop: 12,
       padding: "10px 12px",
       borderRadius: 12,
-      border: `1px solid ${kind === "ok" ? "rgba(16,185,129,0.35)" : "rgba(244,63,94,0.35)"}`,
-      background: kind === "ok" ? "rgba(16,185,129,0.10)" : "rgba(244,63,94,0.10)",
-      color: kind === "ok" ? "#a7f3d0" : "#fecdd3"
+      border: `1px solid ${kind === "ok" ? "#86efac" : "#fda4af"}`,
+      background: kind === "ok" ? "#f0fdf4" : "#fff1f2",
+      color: kind === "ok" ? "#166534" : "#be123c"
     }) satisfies React.CSSProperties,
   kpiValue: { fontSize: 22, fontWeight: 850, letterSpacing: "-0.03em" } satisfies React.CSSProperties,
   kpiLabel: { fontSize: 12, opacity: 0.75, marginTop: 4 } satisfies React.CSSProperties,
@@ -128,17 +126,17 @@ const ui = {
     borderSpacing: 0,
     overflow: "hidden",
     borderRadius: 14,
-    border: "1px solid rgba(255,255,255,0.10)"
+    border: "1px solid #e5e7eb"
   } satisfies React.CSSProperties,
   th: {
     textAlign: "left",
     padding: "10px 12px",
     fontSize: 12,
     opacity: 0.85,
-    background: "rgba(255,255,255,0.06)",
-    borderBottom: "1px solid rgba(255,255,255,0.10)"
+    background: "#f9fafb",
+    borderBottom: "1px solid #e5e7eb"
   } satisfies React.CSSProperties,
-  td: { padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,0.08)" } satisfies React.CSSProperties
+  td: { padding: "10px 12px", borderBottom: "1px solid #f3f4f6" } satisfies React.CSSProperties
 };
 
 const api = new ApiClient();
@@ -148,10 +146,7 @@ function Header({ right }: { right?: React.ReactNode }) {
     <div style={ui.header}>
       <div style={ui.brand}>
         <div style={ui.logo} />
-        <div>
-          <div style={ui.title}>Time Manager</div>
-          <div style={ui.subtitle}>Interface moderne et épurée</div>
-        </div>
+        <div style={ui.title}>Time Manager</div>
       </div>
       {right}
     </div>
@@ -335,7 +330,7 @@ function Auth({ onAuthed, pushMessage }: { onAuthed: () => void | Promise<void>;
   }
 
   return (
-    <div style={ui.grid}>
+    <div style={{ maxWidth: 520, margin: "0 auto" }}>
       <div style={ui.card}>
         <div style={{ ...ui.tabs, marginBottom: 14 }}>
           <button style={ui.tab(mode === "register")} onClick={() => setMode("register")}>
@@ -371,14 +366,6 @@ function Auth({ onAuthed, pushMessage }: { onAuthed: () => void | Promise<void>;
           <button style={ui.primaryButton} onClick={submit}>
             Continuer
           </button>
-        </div>
-      </div>
-      <div style={ui.card}>
-        <div style={{ fontSize: 14, fontWeight: 750, marginBottom: 10 }}>Infos</div>
-        <div style={{ fontSize: 13, opacity: 0.8, lineHeight: 1.55 }}>
-          <div>Le premier utilisateur inscrit devient manager automatiquement.</div>
-          <div style={{ marginTop: 10 }}>Le reverse proxy sert le frontend et route l’API via /api.</div>
-          <div style={{ marginTop: 10 }}>Backend protégé par JWT (Authorization: Bearer ...).</div>
         </div>
       </div>
     </div>

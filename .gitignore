@@ -1,5 +1,6 @@
 .env
 .DS_Store
+.dbg/
 
 backend/node_modules
 backend/coverage
