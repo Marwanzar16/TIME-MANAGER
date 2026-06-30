@@ -43,10 +43,13 @@ Ce document relie chaque achievement du sujet a un element concret du projet.
 ### ci_pipeline
 
 - pipeline GitHub Actions : `.github/workflows/ci.yml`
+- CI et livraison d'images Docker vers GitHub Container Registry
+- workflow de deploiement manuel : `.github/workflows/deploy-prod.yml`
 
 ### ci_quality
 
 - la pipeline s'arrete si les tests frontend ou backend echouent
+- la publication d'images depend du succes des jobs de tests
 
 ## Backend / API
 

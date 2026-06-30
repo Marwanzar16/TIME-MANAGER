@@ -20,7 +20,7 @@ Le projet permet de :
 - Base de donnees : PostgreSQL
 - Reverse proxy : Nginx
 - Conteneurisation : Docker / Docker Compose
-- CI : GitHub Actions
+- CI/CD : GitHub Actions + publication d'images Docker sur GitHub Container Registry
 
 ## Architecture
 
@@ -85,8 +85,33 @@ Par defaut, l'application est accessible sur :
 ## Lancement En Production
 
 ```bash
-docker compose -f docker-compose.prod.yml up --build -d
+docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d
 ```
+
+## CI/CD
+
+Le projet inclut une pipeline GitHub Actions qui :
+
+- execute les tests backend ;
+- execute les tests frontend ;
+- build le frontend ;
+- publie automatiquement les images Docker `backend`, `frontend` et `reverse-proxy` sur `ghcr.io` lors d'un push sur `main`.
+- propose un workflow manuel de deploiement via SSH pour un serveur distant.
+
+Exemples d'images publiees :
+
+- `ghcr.io/<owner>/tdev700-backend:latest`
+- `ghcr.io/<owner>/tdev700-frontend:latest`
+- `ghcr.io/<owner>/tdev700-reverse-proxy:latest`
+
+Secrets attendus pour le workflow de deploiement :
+
+- `DEPLOY_HOST`
+- `DEPLOY_USER`
+- `DEPLOY_SSH_KEY`
+- `DEPLOY_PATH`
+- `GHCR_TOKEN`
 
 ## Commandes Utiles
 

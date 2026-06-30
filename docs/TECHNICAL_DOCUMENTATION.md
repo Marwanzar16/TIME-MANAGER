@@ -12,7 +12,7 @@ Le but est de repondre aux contraintes suivantes :
 - utiliser Docker Compose ;
 - persister les donnees ;
 - distinguer les droits entre employe et manager ;
-- fournir une integration continue.
+- fournir une integration continue et une base de deploiement continu.
 
 ## 2. Technical Choices
 
@@ -222,7 +222,9 @@ Des volumes de logs existent pour :
 
 Les logs backend sont ecrits dans un fichier applicatif et affiches aussi dans la sortie standard.
 
-## 9. Continuous Integration
+## 9. Continuous Integration And Delivery
+
+### Continuous Integration
 
 La CI GitHub Actions :
 
@@ -231,6 +233,30 @@ La CI GitHub Actions :
 - installe les dependances frontend ;
 - lance les tests frontend avec couverture ;
 - build le frontend.
+
+### Continuous Delivery
+
+La meme pipeline publie automatiquement les images Docker applicatives sur GitHub Container Registry (`ghcr.io`) lors d'un push sur la branche `main` :
+
+- `ghcr.io/<owner>/tdev700-backend`
+- `ghcr.io/<owner>/tdev700-frontend`
+- `ghcr.io/<owner>/tdev700-reverse-proxy`
+
+Cette approche apporte :
+
+- une trace claire des versions d'images ;
+- un artefact de deploiement reutilisable ;
+- une separation plus nette entre integration et livraison.
+
+Le projet conserve `docker-compose.prod.yml` comme support de deploiement cote serveur.
+
+Un second workflow manuel `deploy-prod.yml` permet en plus un deploiement distant par SSH si les secrets GitHub suivants sont renseignes :
+
+- `DEPLOY_HOST`
+- `DEPLOY_USER`
+- `DEPLOY_SSH_KEY`
+- `DEPLOY_PATH`
+- `GHCR_TOKEN`
 
 ## 10. Maintainability
 

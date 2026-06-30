@@ -18,9 +18,7 @@ services:
     restart: unless-stopped
 
   backend:
-    build:
-      context: ./backend
-      target: prod
+    image: ${BACKEND_IMAGE:-ghcr.io/${GHCR_OWNER}/tdev700-backend:latest}
     environment:
       PORT: 3000
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-timemanager}
@@ -38,9 +36,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    build:
-      context: ./frontend
-      target: prod
+    image: ${FRONTEND_IMAGE:-ghcr.io/${GHCR_OWNER}/tdev700-frontend:latest}
     volumes:
       - frontend_logs:/var/log/nginx
     networks:
@@ -48,8 +44,7 @@ services:
     restart: unless-stopped
 
   reverse-proxy:
-    build:
-      context: ./reverse-proxy
+    image: ${REVERSE_PROXY_IMAGE:-ghcr.io/${GHCR_OWNER}/tdev700-reverse-proxy:latest}
     ports:
       - "${APP_PORT:-8081}:80"
     depends_on:
